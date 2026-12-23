@@ -25,9 +25,10 @@ export default function TestAction() {
     <Button
       onClick={handleClick}
       disabled={loading}
-      className="min-w-40 cursor-pointer disabled:opacity-50"
+      variant="outline"
+      className="min-w-40"
     >
-      {loading ? <LoaderIcon className="animate-spin" /> : "Test Server Action"}
+      {loading ? <LoaderIcon className="animate-spin" /> : "Run server action"}
     </Button>
   );
 }

@@ -17,7 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "t-zero",
-  description: "Kickstart your Next.js project in minutes!",
+  description:
+    "A Next.js starter with TypeScript, Tailwind CSS, shadcn/ui, Prisma and React Query.",
 };
 
 export default function RootLayout({
@@ -27,10 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning prevent theme mismatches
-    <html lang="fr" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -39,7 +42,7 @@ export default function RootLayout({
         >
           <ReactQueryProvider>
             {children}
-            <Toaster position="top-center" richColors />
+            <Toaster position="top-center" />
           </ReactQueryProvider>
         </ThemeProvider>
       </body>
