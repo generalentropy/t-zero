@@ -1,81 +1,61 @@
-# t-zero
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+  <img src=".github/banner-light.png" alt="t-zero: a timeline starting at t₀, marked “you are here”">
+</picture>
 
-> Every project starts at t₀.
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Prisma 7](https://img.shields.io/badge/Prisma-7-2d3748?logo=prisma)](https://www.prisma.io/)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/) [![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/) [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-4-38bdf8?logo=tailwind-css)](https://tailwindcss.com/) [![React Query](https://img.shields.io/badge/-React%20Query-FF4154?logo=react%20query&logoColor=white)](https://tanstack.com/query/latest) [![pnpm](https://img.shields.io/badge/pnpm-%23f69220?logo=pnpm&logoColor=white)](https://pnpm.io/) [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+**Every project starts at t₀.** This one starts with the boring part done:
+database client, UI components, dark mode, data fetching and linting are already
+wired together. You get to skip to the interesting bit.
 
-🚀 Kickstart your **Next.js 16** project in minutes.
+[See the demo](https://entropy-next-blueprint.netlify.app) ·
+[Use this template](https://github.com/generalentropy/t-zero/generate)
 
-A modern starter powered by **TypeScript, Tailwind 4, shadcn, Prisma, React Query, and more**.
+## Liftoff
 
----
-
-## 🛠 Tech Stack
-
-- **Next.js 16**
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **shadcn/ui**
-- **Prisma (7)**
-- **React Query**
-- **Zod**
-- **ESLint & Prettier**
-- **Zustand**
-- **Lucide Icons**
-- **next-themes**
-- **Motion/react**
-
----
-
-## ✨ Cool Features Included
-
-- 🔀 Automatic Tailwind class sorting with Prettier plugin
-- ✅ Pre-configured ESLint & strict TypeScript
-- 🎨 Ready-to-use shadcn/ui components
-- 🗂 Zustand boilerplate store with persistence
-- 🌗 Prebuilt theme switcher component
-- 📊 Pre-installed React Query + Devtools + ESLint plugin
-- 🛠 Basic utilities (fetcher, date formatter, sleep, etc.)
-- 🧩 Extra hooks with `usehooks-ts`
-- 🚦 Middleware file included and ready for customization
-
----
-
-## 🚀 Quick Start
-
-## Install [pnpm](https://pnpm.io/) (if not already installed)
-
-### Install dependencies
+You need Node.js 24, [pnpm](https://pnpm.io/) and the [GitHub CLI](https://cli.github.com/).
 
 ```bash
-pnpm install
-```
-
-### Configure environment variables
-
-```bash
+gh repo create my-app --private --clone \
+  --template generalentropy/t-zero
+cd my-app
 cp .env.example .env
-```
-
-### Generate the Prisma client
-
-```bash
-pnpm prisma generate
-```
-
-### Start the development server
-
-```bash
+pnpm install
 pnpm dev
 ```
 
-✅ All set, you’re ready to code 🚀
+Without the GitHub CLI, use the
+[template page](https://github.com/generalentropy/t-zero/generate) and clone
+the new repository.
 
----
+`pnpm install` also generates the Prisma client. Set `DATABASE_URL` in `.env`
+before using the database.
 
-## 📖 Documentation
+Now delete everything in `app/page.tsx`. The clock is running.
+
+## What's on board
+
+|              |                                                    |
+| ------------ | -------------------------------------------------- |
+| Framework    | Next.js 16, React 19, TypeScript                   |
+| Interface    | Tailwind CSS 4, shadcn/ui, next-themes, Lucide     |
+| Data         | Prisma 7 with PostgreSQL, React Query, Zod         |
+| Client state | Zustand, with a persisted example store            |
+| Tooling      | pnpm, ESLint, Prettier with Tailwind class sorting |
+| Extras       | usehooks-ts, Motion, small utilities in `utils/`   |
+
+`proxy.ts` is included and ready to customize.
+
+## Documentation
 
 - [Project documentation](docs/README.md)
-- [Agent instructions](AGENTS.md) · [Claude instructions](CLAUDE.md)
-- [GitHub Repository](https://github.com/generalentropy/t-zero)
+- [Agent instructions](AGENTS.md)
+
+## License
+
+MIT
