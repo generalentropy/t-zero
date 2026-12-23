@@ -13,7 +13,7 @@
 database client, UI components, dark mode, data fetching and linting are already
 wired together. You get to skip to the interesting bit.
 
-[See the demo](https://entropy-next-blueprint.netlify.app) ·
+[See the demo](https://t-zero-starter.netlify.app) ·
 [Use this template](https://github.com/generalentropy/t-zero/generate)
 
 ## Liftoff
