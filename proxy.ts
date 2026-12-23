@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { IS_DEV } from "./constants";
+import { IS_DEV } from "@/lib/env";
 
 export function proxy(request: NextRequest) {
   console.log("New request 🔥");

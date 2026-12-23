@@ -1,6 +1,6 @@
 "use server";
 
-import { sleep } from "@/utils";
+import { sleep } from "@/lib/sleep";
 
 export async function testServerAction() {
   // Simulate some work

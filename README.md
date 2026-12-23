@@ -56,7 +56,7 @@ Commit `prisma/contract.json`, `prisma/contract.d.ts` and `migrations/`. In
 production, only `pnpm db:migrate` is needed.
 
 ```ts
-import db from "@/db/client";
+import db from "@/lib/db";
 
 const rows = await db.orm.public.Exemple.all();
 ```
@@ -72,7 +72,7 @@ For an older PostgreSQL version, change `+postgres18` in the contract.
 | Data         | Prisma 8 with PostgreSQL, React Query, Zod         |
 | Client state | Zustand, with a persisted example store            |
 | Tooling      | pnpm, ESLint, Prettier with Tailwind class sorting |
-| Extras       | usehooks-ts, Motion, small utilities in `utils/`   |
+| Extras       | usehooks-ts, Motion, small utilities in `lib/`     |
 
 `proxy.ts` is included and ready to customize.
 

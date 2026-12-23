@@ -1,5 +1,5 @@
-import ThemeToggle from "@/components/ThemeToggle";
-import TestAction from "@/components/Test-action";
+import ThemeToggle from "@/components/theme-toggle";
+import TestAction from "@/components/test-action";
 
 const REPO_URL = "https://github.com/generalentropy/t-zero";
 
