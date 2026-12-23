@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Entropy-Next-Blueprint",
+  title: "t-zero",
   description: "Kickstart your Next.js project in minutes!",
 };
 

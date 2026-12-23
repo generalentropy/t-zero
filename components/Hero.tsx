@@ -30,7 +30,7 @@ export default function Hero() {
     <section className="flex flex-col items-center justify-center gap-4 text-center md:gap-8">
       <ThemeToggle />
       <h1 className="flex flex-col gap-3 text-3xl font-black tracking-tight sm:text-4xl">
-        <span>Welcome to Entropy Next Blueprint</span>
+        <span>Welcome to t-zero</span>
       </h1>
 
       <p className="text-xl font-bold">
@@ -59,10 +59,10 @@ export default function Hero() {
           className="bg-teal-600 shadow-md transition-colors hover:bg-teal-700 dark:bg-teal-300 dark:hover:bg-teal-100"
         >
           <Link
-            href="https://github.com/generalentropy/entropy-next-blueprint"
+            href="https://github.com/generalentropy/t-zero"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Create a new repository from the Entropy Next Blueprint template on GitHub"
+            aria-label="Create a new repository from the t-zero template on GitHub"
           >
             <span>View on GitHub</span>
           </Link>
@@ -74,10 +74,10 @@ export default function Hero() {
           className="bg-purple-400 shadow-md transition-colors hover:bg-purple-500 dark:bg-pink-300 dark:hover:bg-pink-200"
         >
           <Link
-            href="https://github.com/generalentropy/entropy-next-blueprint/generate"
+            href="https://github.com/generalentropy/t-zero/generate"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Create a new repository from the Entropy Next Blueprint template on GitHub"
+            aria-label="Create a new repository from the t-zero template on GitHub"
           >
             <span>Use this template</span>
           </Link>
