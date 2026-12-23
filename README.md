@@ -7,7 +7,7 @@
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://react.dev/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Prisma 7](https://img.shields.io/badge/Prisma-7-2d3748?logo=prisma)](https://www.prisma.io/)
+[![Prisma 8](https://img.shields.io/badge/Prisma-8-2d3748?logo=prisma)](https://www.prisma.io/)
 
 **Every project starts at t₀.** This one starts with the boring part done:
 database client, UI components, dark mode, data fetching and linting are already
@@ -33,10 +33,35 @@ Without the GitHub CLI, use the
 [template page](https://github.com/generalentropy/t-zero/generate) and clone
 the new repository.
 
-`pnpm install` also generates the Prisma client. Set `DATABASE_URL` in `.env`
-before using the database.
-
 Now delete everything in `app/page.tsx`. The clock is running.
+
+## Database
+
+The app starts without a database. When you need one, set `DATABASE_URL` in
+`.env` (PostgreSQL 18 by default), then create the tables:
+
+```bash
+pnpm db:init
+```
+
+Models live in `prisma/contract.prisma`. After each change:
+
+```bash
+pnpm contract:emit            # update the generated types
+pnpm db:plan --name add-users # write the migration
+pnpm db:migrate               # apply it
+```
+
+Commit `prisma/contract.json`, `prisma/contract.d.ts` and `migrations/`. In
+production, only `pnpm db:migrate` is needed.
+
+```ts
+import db from "@/db/client";
+
+const rows = await db.orm.public.Exemple.all();
+```
+
+For an older PostgreSQL version, change `+postgres18` in the contract.
 
 ## What's on board
 
@@ -44,7 +69,7 @@ Now delete everything in `app/page.tsx`. The clock is running.
 | ------------ | -------------------------------------------------- |
 | Framework    | Next.js 16, React 19, TypeScript                   |
 | Interface    | Tailwind CSS 4, shadcn/ui, next-themes, Lucide     |
-| Data         | Prisma 7 with PostgreSQL, React Query, Zod         |
+| Data         | Prisma 8 with PostgreSQL, React Query, Zod         |
 | Client state | Zustand, with a persisted example store            |
 | Tooling      | pnpm, ESLint, Prettier with Tailwind class sorting |
 | Extras       | usehooks-ts, Motion, small utilities in `utils/`   |

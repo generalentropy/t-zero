@@ -1,33 +1,28 @@
-import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@/lib/generated/prisma/client";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
+import type { Contract } from "@/prisma/contract.d";
+import contractJson from "@/prisma/contract.json" with { type: "json" };
 
-// Define the type for the global object
-type GlobalWithPrisma = {
-  prisma?: PrismaClient;
-};
-/**
- * The `global` variable is a global object in Node.js,
- * similar to `window` in the browser.
- * It is available everywhere in your Node.js application
- * without having to import it, and can be used as a container
- * for variables that should be accessible across modules.
- */
+function createClient() {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL is not set");
+  }
 
-// Check if a Prisma instance already exists on the global object
-const globalForPrisma = global as unknown as GlobalWithPrisma;
-
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error("DATABASE_URL is not set");
+  return postgres({
+    contract: contractFromJson<Contract>(contractJson),
+    url,
+  });
 }
 
-const adapter = new PrismaPg({ connectionString });
+// In development, hot reloading runs this module again on every change.
+// Keeping the client on the global object avoids opening new connections.
+const globalForDb = globalThis as typeof globalThis & {
+  db?: ReturnType<typeof createClient>;
+};
 
-// Initialize a new Prisma instance or reuse the existing one
-const prisma = globalForPrisma.prisma || new PrismaClient({ adapter });
+const db = globalForDb.db ?? createClient();
 
-// In development, store the instance on the global object
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+if (process.env.NODE_ENV !== "production") globalForDb.db = db;
 
-export default prisma;
+export default db;

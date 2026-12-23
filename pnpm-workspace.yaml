@@ -1,12 +1,20 @@
 allowBuilds:
-  '@prisma/engines': true
   '@tailwindcss/oxide': true
+  esbuild: false
   prisma: true
   sharp: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@prisma/orm-family-sql@8.0.1'
+  - '@prisma/orm-framework@8.0.1'
+  - '@prisma/orm-postgres@8.0.1'
+  - '@prisma/orm-target-postgres@8.0.1'
+  - '@prisma/orm-toolchain@8.0.1'
+  - '@prisma/composer-cli@0.47.0'
+  - '@prisma/composer-prisma-cloud@0.47.0'
+  - '@prisma/composer@0.47.0'
+  - prisma@8.0.1
 onlyBuiltDependencies:
-  - '@prisma/client'
-  - '@prisma/engines'
   - '@tailwindcss/oxide'
   - prisma
   - sharp
@@ -21,3 +29,6 @@ overrides:
   fast-uri: ^3.1.9
   mysql2@3: ^3.25.0
   picomatch@4: ^4.0.4
+  # Exception : changement de version majeure. tar n'arrive que par la CLI Prisma
+  # (outil de développement) et aucune version 7 n'est corrigée.
+  tar@7: ^8.0.2
