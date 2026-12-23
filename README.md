@@ -58,4 +58,4 @@ Now delete everything in `app/page.tsx`. The clock is running.
 
 ## License
 
-MIT
+[MIT](LICENSE)
