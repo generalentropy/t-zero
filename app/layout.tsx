@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "t-zero",
   description:
-    "A Next.js starter with TypeScript, Tailwind CSS, shadcn/ui, Prisma and React Query.",
+    "A Next.js starter with TypeScript, Tailwind CSS, shadcn/ui, Drizzle and React Query.",
 };
 
 export default function RootLayout({

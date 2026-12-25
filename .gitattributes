@@ -1,3 +1,1 @@
-prisma/contract.json linguist-generated
-prisma/contract.d.ts linguist-generated
-migrations/snapshots/** linguist-generated
+drizzle/meta/** linguist-generated

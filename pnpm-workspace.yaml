@@ -1,22 +1,10 @@
 allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: false
-  prisma: true
   sharp: true
   unrs-resolver: true
-minimumReleaseAgeExclude:
-  - "@prisma/orm-family-sql@8.0.1"
-  - "@prisma/orm-framework@8.0.1"
-  - "@prisma/orm-postgres@8.0.1"
-  - "@prisma/orm-target-postgres@8.0.1"
-  - "@prisma/orm-toolchain@8.0.1"
-  - "@prisma/composer-cli@0.47.0"
-  - "@prisma/composer-prisma-cloud@0.47.0"
-  - "@prisma/composer@0.47.0"
-  - prisma@8.0.1
 onlyBuiltDependencies:
   - "@tailwindcss/oxide"
-  - prisma
   - sharp
   - unrs-resolver
 overrides:
@@ -25,10 +13,8 @@ overrides:
   baseline-browser-mapping: ^2.11.0
   brace-expansion@5: ^5.0.12
   browserslist: ^4.28.7
-  effect@3: ^3.22.1
   fast-uri: ^3.1.9
-  mysql2@3: ^3.25.0
   picomatch@4: ^4.0.4
-  # Exception : changement de version majeure. tar n'arrive que par la CLI Prisma
-  # (outil de développement) et aucune version 7 n'est corrigée.
-  tar@7: ^8.0.2
+  # drizzle-kit passe par ce paquet abandonné, figé sur un esbuild vulnérable
+  # (GHSA-67mh-4wv8-2f99). À retirer avec drizzle-kit 1.0.
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12

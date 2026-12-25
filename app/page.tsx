@@ -6,7 +6,7 @@ const REPO_URL = "https://github.com/generalentropy/t-zero";
 const stack = [
   ["Framework", "Next.js 16, React 19, TypeScript"],
   ["Interface", "Tailwind CSS 4, shadcn/ui, next-themes"],
-  ["Data", "Prisma 8 with PostgreSQL, React Query, Zod"],
+  ["Data", "Drizzle with PostgreSQL, React Query, Zod"],
   ["Client state", "Zustand, with a persisted example store"],
   ["Tooling", "pnpm, ESLint, Prettier with class sorting"],
 ];
