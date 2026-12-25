@@ -76,7 +76,7 @@ export function listNotes() {
 |              |                                                            |
 | ------------ | ---------------------------------------------------------- |
 | Framework    | Next.js 16, React 19, TypeScript                           |
-| Interface    | Tailwind CSS 4, shadcn/ui, next-themes, Lucide             |
+| Interface    | Tailwind CSS 4, shadcn/ui (Base UI), next-themes, Lucide   |
 | Data         | Drizzle with PostgreSQL, React Query, Zod                  |
 | Client state | Zustand, with a persisted example store                    |
 | Tooling      | pnpm, ESLint, Prettier, Vitest, Playwright, GitHub Actions |

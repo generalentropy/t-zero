@@ -1,7 +1,7 @@
 # Agent Instructions
 
-t-zero is a Next.js 16 starter: React 19, TypeScript, Tailwind CSS 4, shadcn/ui,
-Drizzle with PostgreSQL, React Query, Zod and Zustand. Package manager: pnpm.
+t-zero is a Next.js 16 starter: React 19, TypeScript, Tailwind CSS 4, shadcn/ui
+on Base UI, Drizzle with PostgreSQL, React Query, Zod and Zustand. Package manager: pnpm.
 
 ## Commands
 
@@ -42,7 +42,9 @@ import as its message says, and do not disable the rule. Details are in
 - New environment variable: add it to `src/server/env.ts` and `.env.example`.
   Never read or print the content of `.env`.
 - `src/components/ui/` comes from shadcn/ui: add a component with
-  `pnpm dlx shadcn@latest add <name>`, and avoid editing it by hand.
+  `pnpm dlx shadcn@latest add <name>`, and avoid editing it by hand. The components
+  use Base UI, not Radix: there is no `asChild`, use the `render` prop. For a link
+  that looks like a button, use `<Link className={buttonVariants()}>`.
 - Preserve existing work and keep changes focused on the task.
 
 ## Where to write things down

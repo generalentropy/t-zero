@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 
 export default function NotFound() {
@@ -9,9 +9,9 @@ export default function NotFound() {
         <p className="text-muted-foreground text-3xl font-medium tracking-tight">
           Not found
         </p>
-        <Button asChild className="my-4">
-          <Link href="/">Return Home</Link>
-        </Button>
+        <Link href="/" className={buttonVariants({ className: "my-4" })}>
+          Return Home
+        </Link>
       </div>
     </div>
   );
