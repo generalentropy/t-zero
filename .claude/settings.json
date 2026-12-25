@@ -13,8 +13,7 @@
       "Bash(pnpm db:migrate *)",
       "Bash(pnpm run db:migrate *)",
       "Bash(*drizzle-kit migrate*)",
-      "Bash(*drizzle-kit push*)",
-      "Bash(git push *)"
+      "Bash(*drizzle-kit push*)"
     ]
   },
   "hooks": {
