@@ -18,3 +18,6 @@ overrides:
   # drizzle-kit passe par ce paquet abandonné, figé sur un esbuild vulnérable
   # (GHSA-67mh-4wv8-2f99). À retirer avec drizzle-kit 1.0.
   "@esbuild-kit/core-utils>esbuild": ^0.25.12
+  # next-devtools-mcp fige une version vulnérable du SDK. Même version majeure.
+  "next-devtools-mcp>@modelcontextprotocol/sdk": ^1.32.0
+  "@modelcontextprotocol/sdk>@hono/node-server": ^2.1.3

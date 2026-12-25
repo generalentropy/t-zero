@@ -1,17 +1,6 @@
 # Documentation
 
-## Project
+- [Architecture](project/architecture.md): folders, features and import rules
+- [Technical Decisions](decisions/README.md): why things are the way they are
 
-- [Architecture](project/architecture.md)
-- [Development](project/development.md)
-
-## Guidelines
-
-- [Coding Guidelines](guidelines/code.md)
-- [Technical Decisions](decisions/README.md)
-
-## Agents
-
-- [Shared Instructions](../AGENTS.md)
-- [Claude Instructions](../CLAUDE.md)
-- [Workflow](agents/workflow.md)
+Commands and working rules are in [AGENTS.md](../AGENTS.md).

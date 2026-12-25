@@ -35,9 +35,10 @@ the new repository.
 
 Now delete everything in `src/app/page.tsx`. The clock is running.
 
-`src/features/demo` is a complete example, shown on `/demo`: form, validation,
-server action, database and tests. Copy its structure, then delete it with
-`src/app/demo`, `e2e/demo.spec.ts` and the `notes` table.
+`src/features/demo` is a complete example: form, validation, server action,
+database and tests. See it on `/demo` once the database below is running. Copy its
+structure, then delete it with `src/app/demo`, `e2e/demo.spec.ts`, and the `notes`
+table used by the seed and the schema test.
 
 ## Database
 
@@ -94,10 +95,19 @@ Unit tests use an in-memory PostgreSQL, so they need no setup. The first browser
 test run needs `pnpm exec playwright install chromium`. CI runs everything on
 each pull request.
 
+## Working with coding agents
+
+- [AGENTS.md](AGENTS.md) holds the commands, the rules and the definition of done.
+  Claude Code reads it through `CLAUDE.md`.
+- ESLint enforces the architecture, and its messages say how to fix each error.
+- `.mcp.json` connects the agent to the running Next.js development server.
+- `.claude/settings.json` formats each edited file, blocks reading `.env`, and asks
+  before a migration or a push.
+
 ## Documentation
 
-- [Project documentation](docs/README.md)
-- [Agent instructions](AGENTS.md)
+- [Architecture](docs/project/architecture.md)
+- [Technical decisions](docs/decisions/README.md)
 
 ## License
 
