@@ -22,7 +22,7 @@ on Base UI, Drizzle with PostgreSQL, React Query, Zod and Zustand. Package manag
 - `src/features/<name>/`: everything about one feature. Copy the structure of
   `src/features/demo/`.
 - `src/components/`, `src/hooks/`, `src/lib/`, `src/stores/`: shared code.
-- `src/server/`: environment variables, database client and schema.
+- `src/server/`: environment variables, database client and schema, emails.
 
 Imports go one way: `app` → `features` → shared code. ESLint enforces it: fix the
 import as its message says, and do not disable the rule. Details are in
@@ -37,6 +37,8 @@ import as its message says, and do not disable the rule. Details are in
   or renames something. Never edit a migration that is already on the main branch.
   A rename makes the command ask a question, so it needs an interactive terminal:
   ask the user to run it.
+- Emails: call `sendEmail()` from `src/server/email.ts`, never Resend directly. Check
+  `isEmailConfigured` first if the page must work without a key.
 - Server actions are public endpoints: validate the input with Zod, and check who
   the user is once the app has accounts.
 - New environment variable: add it to `src/server/env.ts` and `.env.example`.

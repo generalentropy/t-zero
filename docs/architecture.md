@@ -1,17 +1,17 @@
 # Architecture
 
-| Path              | Contents                                                 |
-| ----------------- | -------------------------------------------------------- |
-| `src/app/`        | Routes only: pages stay short and call the features      |
-| `src/features/`   | One folder per feature, with everything it needs         |
-| `src/components/` | Shared components, with shadcn/ui in `ui/`               |
-| `src/hooks/`      | Shared React hooks                                       |
-| `src/lib/`        | Shared utilities without React                           |
-| `src/server/`     | Server-only code: `env.ts`, database client and schema   |
-| `src/stores/`     | Zustand stores for global client state                   |
-| `drizzle/`        | SQL migrations, generated from `src/server/db/schema.ts` |
-| `e2e/`            | Playwright tests                                         |
-| `scripts/`        | Command line scripts, such as the database seed          |
+| Path              | Contents                                                           |
+| ----------------- | ------------------------------------------------------------------ |
+| `src/app/`        | Routes only: pages stay short and call the features                |
+| `src/features/`   | One folder per feature, with everything it needs                   |
+| `src/components/` | Shared components, with shadcn/ui in `ui/`                         |
+| `src/hooks/`      | Shared React hooks                                                 |
+| `src/lib/`        | Shared utilities without React                                     |
+| `src/server/`     | Server-only code: `env.ts`, `email.ts`, database client and schema |
+| `src/stores/`     | Zustand stores for global client state                             |
+| `drizzle/`        | SQL migrations, generated from `src/server/db/schema.ts`           |
+| `e2e/`            | Playwright tests                                                   |
+| `scripts/`        | Command line scripts, such as the database seed                    |
 
 ## Inside a feature
 

@@ -21,5 +21,5 @@ Developers who work alone or in a small team, with or without coding agents.
 
 ## Out of scope
 
-- Authentication, payments, emails and translations: each project chooses its own.
+- Authentication, payments and translations: each project chooses its own.
 - A monorepo, or extra layers between the features and the database.

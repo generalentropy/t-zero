@@ -48,6 +48,7 @@
     "react-hook-form": "^7.94.0",
     "react-resizable-panels": "^4.27.7",
     "recharts": "3.11.3",
+    "resend": "^6.48.0",
     "server-only": "^0.0.1",
     "slugify": "^1.6.9",
     "sonner": "^2.0.8",

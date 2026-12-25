@@ -71,6 +71,17 @@ export function listNotes() {
 }
 ```
 
+## Email
+
+Emails go through [Resend](https://resend.com). The app starts without it: set
+`RESEND_API_KEY` and `RESEND_FROM` in `.env` when you need it.
+
+```ts
+import { sendEmail } from "@/server/email";
+
+await sendEmail({ to: "ada@example.com", subject: "Hello", text: "Hi Ada" });
+```
+
 ## What's on board
 
 |              |                                                            |
@@ -78,6 +89,7 @@ export function listNotes() {
 | Framework    | Next.js 16, React 19, TypeScript                           |
 | Interface    | Tailwind CSS 4, shadcn/ui (Base UI), next-themes, Lucide   |
 | Data         | Drizzle with PostgreSQL, React Query, Zod                  |
+| Email        | Resend                                                     |
 | Client state | Zustand, with a persisted example store                    |
 | Tooling      | pnpm, ESLint, Prettier, Vitest, Playwright, GitHub Actions |
 | Extras       | Motion, small utilities in `src/lib/`                      |
