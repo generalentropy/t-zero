@@ -106,8 +106,9 @@ each pull request.
 
 ## Documentation
 
-- [Architecture](docs/project/architecture.md)
-- [Technical decisions](docs/decisions/README.md)
+[docs/](docs/README.md) holds the product, the architecture, the known pitfalls and
+the technical decisions. In a new project, start by rewriting
+[docs/product.md](docs/product.md).
 
 ## License
 

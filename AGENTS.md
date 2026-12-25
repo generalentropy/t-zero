@@ -26,7 +26,7 @@ Drizzle with PostgreSQL, React Query, Zod and Zustand. Package manager: pnpm.
 
 Imports go one way: `app` → `features` → shared code. ESLint enforces it: fix the
 import as its message says, and do not disable the rule. Details are in
-[docs/project/architecture.md](docs/project/architecture.md).
+[docs/architecture.md](docs/architecture.md).
 
 ## Rules
 
@@ -45,14 +45,27 @@ import as its message says, and do not disable the rule. Details are in
   `pnpm dlx shadcn@latest add <name>`, and avoid editing it by hand.
 - Preserve existing work and keep changes focused on the task.
 
+## Where to write things down
+
+The history of changes is in Git, so there is no changelog to fill in. Read
+[docs/README.md](docs/README.md) to find a page, and correct it in the same commit as
+the code.
+
+| What changed                              | Where                                                     |
+| ----------------------------------------- | --------------------------------------------------------- |
+| A fix or an ordinary addition             | The commit message: say why                               |
+| A business rule, a word, a limit          | [docs/product.md](docs/product.md)                        |
+| Folders or import rules                   | [docs/architecture.md](docs/architecture.md)              |
+| A choice that is hard to guess or to undo | A new file in [docs/decisions/](docs/decisions/README.md) |
+| A problem whose cause was hard to find    | [docs/pitfalls.md](docs/pitfalls.md)                      |
+
 ## Definition of done
 
 1. The new behavior has a test. Database code uses `createTestDb()`, as in
    `src/features/demo/queries.test.ts`.
 2. `pnpm check` passes.
 3. If a page changed, `pnpm test:e2e` passes too.
-4. The documentation matches the change. A decision that is hard to guess from the
-   code gets a file in [docs/decisions/](docs/decisions/README.md).
+4. The documentation matches the change, following the table above.
 5. The summary says what changed, what was checked, and what could not be.
 
 <!-- BEGIN:nextjs-agent-rules -->
