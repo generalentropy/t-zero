@@ -1,3 +1,4 @@
 {
-  "cooldown": "1d"
+  "cooldown": "7d",
+  "format": ["group", "ownerChanged", "time", "cooldown"]
 }
