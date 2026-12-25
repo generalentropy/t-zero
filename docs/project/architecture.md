@@ -16,7 +16,6 @@
 | `prisma/`     | Database contract and the files generated from it          |
 | `providers/`  | Context providers used by the root layout                  |
 | `stores/`     | Zustand stores                                             |
-| `types/`      | Global type declarations                                   |
 
 File names use kebab-case. Import shared code from its own file, such as
 `@/lib/sleep`: there is no index file.

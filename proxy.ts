@@ -1,13 +1,10 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { IS_DEV } from "@/lib/env";
+import { NextResponse } from "next/server";
 
-export function proxy(request: NextRequest) {
-  console.log("New request 🔥");
-
-  if (IS_DEV) {
-    return NextResponse.next();
-  }
+/** Runs before every matched request. Add redirects, rewrites or headers here. */
+export function proxy() {
+  return NextResponse.next();
 }
+
 export const config = {
   matcher: [
     /*

@@ -7,6 +7,11 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   ...pluginQuery.configs["flat/recommended"],
+  {
+    // Copied from shadcn/ui: keep it close to the original so updates stay easy
+    files: ["components/ui/**"],
+    rules: { "react-hooks/set-state-in-effect": "off" },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

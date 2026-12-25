@@ -14,7 +14,7 @@ export default function TestAction() {
     try {
       const result = await testServerAction();
       toast.success(result.message);
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong!");
     } finally {
       setLoading(false);

@@ -1,0 +1,5 @@
+# Generated files
+pnpm-lock.yaml
+prisma/contract.json
+prisma/contract.d.ts
+migrations/
