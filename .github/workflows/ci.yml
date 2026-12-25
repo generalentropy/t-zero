@@ -40,9 +40,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Check that the migrations match the schema
+        # Reads the output: drizzle-kit exits with 0 even when it fails on a rename
         run: |
-          pnpm db:generate
-          test -z "$(git status --porcelain drizzle)" || {
+          pnpm db:generate 2>&1 | tee generate.log
+          grep -q "No schema changes" generate.log || {
             echo "::error::The schema changed without a migration: run pnpm db:generate"
             exit 1
           }
