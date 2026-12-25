@@ -80,7 +80,7 @@ export function listNotes() {
 | Data         | Drizzle with PostgreSQL, React Query, Zod                  |
 | Client state | Zustand, with a persisted example store                    |
 | Tooling      | pnpm, ESLint, Prettier, Vitest, Playwright, GitHub Actions |
-| Extras       | usehooks-ts, Motion, small utilities in `src/lib/`         |
+| Extras       | Motion, small utilities in `src/lib/`                      |
 
 `src/proxy.ts` is included and ready to customize.
 
