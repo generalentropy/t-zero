@@ -33,7 +33,11 @@ Without the GitHub CLI, use the
 [template page](https://github.com/generalentropy/t-zero/generate) and clone
 the new repository.
 
-Now delete everything in `app/page.tsx`. The clock is running.
+Now delete everything in `src/app/page.tsx`. The clock is running.
+
+`src/features/demo` is a complete example, shown on `/demo`: form, validation,
+server action, database and tests. Copy its structure, then delete it with
+`src/app/demo`, `e2e/demo.spec.ts` and the `notes` table.
 
 ## Database
 
@@ -46,7 +50,7 @@ pnpm db:migrate # create the tables
 pnpm db:seed    # add example rows
 ```
 
-Tables live in `server/db/schema.ts`. After each change:
+Tables live in `src/server/db/schema.ts`. After each change:
 
 ```bash
 pnpm db:generate --name add-users # write the SQL migration in drizzle/
@@ -57,24 +61,38 @@ Read the generated SQL before applying it, and commit the `drizzle/` folder. In
 production, only `pnpm db:migrate` is needed.
 
 ```ts
+// src/features/notes/queries.ts
 import { getDb } from "@/server/db";
 import { notes } from "@/server/db/schema";
 
-const rows = await getDb().select().from(notes);
+export function listNotes() {
+  return getDb().select().from(notes);
+}
 ```
 
 ## What's on board
 
-|              |                                                    |
-| ------------ | -------------------------------------------------- |
-| Framework    | Next.js 16, React 19, TypeScript                   |
-| Interface    | Tailwind CSS 4, shadcn/ui, next-themes, Lucide     |
-| Data         | Drizzle with PostgreSQL, React Query, Zod          |
-| Client state | Zustand, with a persisted example store            |
-| Tooling      | pnpm, ESLint, Prettier with Tailwind class sorting |
-| Extras       | usehooks-ts, Motion, small utilities in `lib/`     |
+|              |                                                            |
+| ------------ | ---------------------------------------------------------- |
+| Framework    | Next.js 16, React 19, TypeScript                           |
+| Interface    | Tailwind CSS 4, shadcn/ui, next-themes, Lucide             |
+| Data         | Drizzle with PostgreSQL, React Query, Zod                  |
+| Client state | Zustand, with a persisted example store                    |
+| Tooling      | pnpm, ESLint, Prettier, Vitest, Playwright, GitHub Actions |
+| Extras       | usehooks-ts, Motion, small utilities in `src/lib/`         |
 
-`proxy.ts` is included and ready to customize.
+`src/proxy.ts` is included and ready to customize.
+
+## Checks
+
+```bash
+pnpm check    # formatting, lint, types and unit tests
+pnpm test:e2e # browser tests on the production build
+```
+
+Unit tests use an in-memory PostgreSQL, so they need no setup. The first browser
+test run needs `pnpm exec playwright install chromium`. CI runs everything on
+each pull request.
 
 ## Documentation
 

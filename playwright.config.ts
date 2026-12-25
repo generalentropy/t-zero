@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
 
 // Not 3000, so the tests can run while `pnpm dev` is open

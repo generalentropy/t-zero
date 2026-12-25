@@ -12,8 +12,6 @@ const globalForDb = globalThis as typeof globalThis & {
   db?: ReturnType<typeof createDb>;
 };
 
-export const isDatabaseConfigured = Boolean(env.DATABASE_URL);
-
 /** Connects on the first call, so the app starts and builds without a database. */
 export function getDb() {
   if (!env.DATABASE_URL) {

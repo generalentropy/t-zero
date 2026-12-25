@@ -1,5 +1,6 @@
+import Link from "next/link";
 import ThemeToggle from "@/components/theme-toggle";
-import TestAction from "@/components/test-action";
+import TestAction from "@/features/demo/components/test-action";
 
 const REPO_URL = "https://github.com/generalentropy/t-zero";
 
@@ -68,6 +69,12 @@ export default function Home() {
         Calls a server action and shows its result in a toast.
       </p>
       <TestAction />
+      <p className="mt-6">
+        <Link href="/demo" className={linkClass}>
+          Open the notes example
+        </Link>
+        , with a form, validation and the database.
+      </p>
     </main>
   );
 }

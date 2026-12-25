@@ -19,3 +19,6 @@ if (!result.success) {
 }
 
 export const env = result.data;
+
+/** False when the app runs without a database: pages can then show a message. */
+export const isDatabaseConfigured = Boolean(env.DATABASE_URL);

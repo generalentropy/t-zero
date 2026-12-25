@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { testServerAction } from "@/actions/demo-action";
-import { Button } from "./ui/button";
+import { testServerAction } from "../actions";
+import { Button } from "@/components/ui/button";
 import { LoaderIcon } from "lucide-react";
 
 export default function TestAction() {
